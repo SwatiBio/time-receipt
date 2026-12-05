@@ -1,0 +1,31 @@
+:root { color-scheme: light; --paper: oklch(1 0 0); --canvas: oklch(.951 .002 140); --ink: oklch(.227 .004 140);
+  --muted: oklch(.461 .004 140); --rule: oklch(.833 .003 140); --live: oklch(.472 .167 26);
+  --mono: 'Cascadia Mono', Consolas, monospace; color: var(--ink); background: var(--canvas);
+  font: 16px/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px;
+  padding: 0 16px; background: var(--paper); border-bottom: 1px solid var(--rule); font: 13px/1.4 var(--mono); }
+header span { color: var(--muted); }
+a { color: inherit; }
+main { width: min(calc(100% - 24px), 580px); margin: 24px auto 32px; background: var(--paper);
+  border: 1px solid var(--rule); padding: clamp(17px, 5vw, 30px); }
+h1 { margin: 0; font-size: 30px; line-height: 1.12; letter-spacing: -.04em; }
+h2 { margin: 0; font-size: 14px; font-family: var(--mono); }
+p { margin: 7px 0; }
+.intro { color: var(--muted); margin: 8px 0 19px; }
+section, details { border-top: 1px dashed var(--rule); padding: 14px 0 8px; }
+summary { cursor: pointer; min-height: 32px; font: 600 13px/1.6 var(--mono); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
+button { font: 600 14px/1.25 var(--mono); min-height: 44px; padding: 6px 13px;
+  border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--ink); cursor: pointer; }
+button:not(:disabled):hover { text-decoration: underline; }
+button:disabled { color: var(--muted); cursor: default; }
+button[data-primary]:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+button[data-recording]:not(:disabled) { background: var(--live); border-color: var(--live); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#status, #timer, #timing { font: 13px/1.45 var(--mono); color: var(--muted); }
+#transcript { white-space: pre-wrap; overflow-wrap: anywhere; }
+#clear { margin-top: 6px; }
+progress { width: 100%; height: 12px; accent-color: var(--ink); }

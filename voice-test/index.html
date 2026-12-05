@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Private voice test | Time Receipt</title>
+  <link rel="stylesheet" href="./voice.css">
+  <script type="module" src="./voice.js"></script>
+</head>
+<body>
+  <header><a href="../">← Time Receipt</a><span>Device test</span></header>
+  <main>
+    <h1>Private voice test</h1>
+    <p class="intro">Record a few tasks. See what your phone heard before we build this into the receipt.</p>
+    <section aria-labelledby="voice-heading">
+      <h2 id="voice-heading">Voice on this device</h2>
+      <p>The first setup downloads the English speech model and the code that runs it. No audio or transcript is sent to a server, and neither is saved after you leave this page.</p>
+      <div class="actions">
+        <button id="setup" type="button" disabled>Set up voice</button>
+        <button id="record" type="button" disabled>Record</button>
+      </div>
+      <progress id="progress" value="0" max="1" aria-label="Download progress" hidden></progress>
+      <p id="status" role="status">Checking this browser…</p>
+      <p id="timer" aria-hidden="true" hidden></p>
+    </section>
+    <details>
+      <summary>What to say</summary>
+      <p>“Write the report at nine for an hour. Call Mira at two for twenty minutes. Pick up groceries.” Pause between tasks, then tap <strong>Stop recording</strong>.</p>
+    </details>
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Transcript</h2>
+      <p id="transcript"></p>
+      <p id="timing"></p>
+      <button id="clear" type="button">Clear transcript</button>
+    </section>
+    <details>
+      <summary>How to check it offline</summary>
+      <p>Make one recording after setup. Then turn on airplane mode, make sure Wi-Fi is off, and reload this page. When it says voice is ready, record again. Note how long transcription takes and whether the times and durations are correct.</p>
+      <p>If your browser clears site data, you’ll need to set up voice again.</p>
+    </details>
+  </main>
+</body>
+</html>
