@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>Private voice test | Time Receipt</title>
-  <link rel="stylesheet" href="./voice.css">
-  <script type="module" src="./voice.js"></script>
+  <link rel="stylesheet" href="./voice.css?v=2">
+  <script type="module" src="./voice.js?v=2"></script>
 </head>
 <body>
   <header><a href="../">← Time Receipt</a><span>Device test</span></header>
@@ -33,7 +33,10 @@
       <h2 id="result-heading">Transcript</h2>
       <p id="transcript"></p>
       <p id="timing"></p>
-      <button id="clear" type="button">Clear transcript</button>
+      <h3>Listen to the recording</h3>
+      <p>This is the same audio the speech model heard. Check whether all three tasks are audible.</p>
+      <audio id="playback" controls preload="metadata" aria-label="Play back the recorded audio"></audio>
+      <button id="clear" type="button">Clear recording and transcript</button>
     </section>
     <details>
       <summary>How to check it offline</summary>

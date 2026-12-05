@@ -1,7 +1,7 @@
 // Only public code and model weights are downloaded. Recorded audio is never fetched or uploaded.
 const hf = 'https://huggingface.co/onnx-community/whisper-tiny.en/resolve/794207fec2761281fe63a23a94b7e9f53a4efbc1/';
 const cdn = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/';
-export const SHELL_CACHE = 'time-receipt-voice-shell-v1';
+export const SHELL_CACHE = 'time-receipt-voice-shell-v2';
 export const ASSET_CACHE = 'time-receipt-voice-assets-v1';
 export const MODEL = 'whisper-tiny.en';
 export const assets = [

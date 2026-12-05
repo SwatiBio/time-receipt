@@ -6,10 +6,11 @@ const record = get('record');
 const status = get('status');
 const progress = get('progress');
 const timer = get('timer');
+const player = get('playback');
 const local = (path) => new URL(path, import.meta.url).href;
 const totalSize = assets.reduce((sum, {size}) => sum + size, 0);
 let worker, pending, requestId = 0;
-let stream, recorder, audioContext, clip, recordedAt, timerId;
+let stream, recorder, audioContext, clip, recordedAt, timerId, playbackURL;
 let phase = 'starting';
 
 function describe(message) { status.textContent = message; }
@@ -20,17 +21,43 @@ function recordingUI(on) {
   timer.hidden = !on;
   if (!on) clearInterval(timerId);
 }
-function clearTranscript() {
+function clearResult() {
+  if (playbackURL) {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    URL.revokeObjectURL(playbackURL);
+    playbackURL = undefined;
+  }
   get('transcript').textContent = '';
   get('timing').textContent = '';
   get('result').hidden = true;
+}
+
+function preparePlayback(pcm) {
+  const dataSize = pcm.length * 2;
+  const wav = new DataView(new ArrayBuffer(44 + dataSize));
+  const fourCC = (offset, name) => {
+    for (let i = 0; i < 4; i += 1) wav.setUint8(offset + i, name.charCodeAt(i));
+  };
+  fourCC(0, 'RIFF'); wav.setUint32(4, 36 + dataSize, true); fourCC(8, 'WAVE');
+  fourCC(12, 'fmt '); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true);
+  wav.setUint16(22, 1, true); wav.setUint32(24, 16000, true); wav.setUint32(28, 32000, true);
+  wav.setUint16(32, 2, true); wav.setUint16(34, 16, true);
+  fourCC(36, 'data'); wav.setUint32(40, dataSize, true);
+  for (let i = 0; i < pcm.length; i += 1) {
+    const sample = Math.max(-1, Math.min(1, pcm[i]));
+    wav.setInt16(44 + i * 2, Math.round(sample * (sample < 0 ? 32768 : 32767)), true);
+  }
+  playbackURL = URL.createObjectURL(new Blob([wav.buffer], {type: 'audio/wav'}));
+  player.src = playbackURL;
 }
 
 async function waitForOfflineController() {
   if (!isSecureContext || !('serviceWorker' in navigator) || !('caches' in window)) {
     throw new Error('Open this page in a regular Chrome tab over HTTPS.');
   }
-  await navigator.serviceWorker.register('./sw.js', {type: 'module'});
+  await navigator.serviceWorker.register('./sw.js', {type: 'module', updateViaCache: 'none'});
   if (navigator.serviceWorker.controller) return;
   await new Promise((resolve, reject) => {
     const done = () => {
@@ -159,7 +186,7 @@ async function pcm16k(blob) {
 async function startRecording() {
   phase = 'permission';
   record.disabled = true;
-  clearTranscript();
+  clearResult();
   try {
     audioContext = new AudioContext();
     await audioContext.resume();
@@ -199,6 +226,8 @@ async function stopAndTranscribe() {
     if (!blob?.size) throw new Error('No audio was captured. Try recording again.');
     const pcm = await pcm16k(blob);
     const clipTime = pcm.length / 16000;
+    preparePlayback(pcm);
+    get('timing').textContent = `${clipTime.toFixed(1)} s of audio`;
     await releaseAudio();
     if (clipTime < 0.4) throw new Error('That clip was too short. Try speaking a full task.');
     const result = await askWorker('transcribe', pcm);
@@ -208,6 +237,10 @@ async function stopAndTranscribe() {
     describe(result.text ? 'Transcript ready.' : 'No speech recognized. You can try again.');
   } catch (error) {
     describe(details(error));
+    if (playbackURL) {
+      get('transcript').textContent = 'No transcript available.';
+      get('result').hidden = false;
+    }
   } finally {
     stopMic();
     await releaseAudio();
@@ -254,7 +287,7 @@ record.addEventListener('click', () => {
   if (phase === 'ready') void startRecording();
   else if (phase === 'recording') void stopAndTranscribe();
 });
-get('clear').addEventListener('click', () => { clearTranscript(); record.focus(); });
+get('clear').addEventListener('click', () => { clearResult(); (record.disabled ? setup : record).focus(); });
 window.addEventListener('pagehide', () => {
   if (recorder?.state === 'recording') recorder.stop();
   stopMic();
@@ -262,7 +295,7 @@ window.addEventListener('pagehide', () => {
   clearInterval(timerId);
   clearTimeout(pending?.timeout);
   worker?.terminate();
-  clearTranscript();
+  clearResult();
 });
 window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
 void start();

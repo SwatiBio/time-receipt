@@ -27,5 +27,7 @@ button[data-recording]:not(:disabled) { background: var(--live); border-color: v
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 #status, #timer, #timing { font: 13px/1.45 var(--mono); color: var(--muted); }
 #transcript { white-space: pre-wrap; overflow-wrap: anywhere; }
+#result h3 { margin: 14px 0 0; font: 600 13px/1.4 var(--mono); }
+#playback { display: block; width: 100%; margin: 8px 0; }
 #clear { margin-top: 6px; }
 progress { width: 100%; height: 12px; accent-color: var(--ink); }
