@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Compare speech models | Time Receipt</title>
+  <link rel="stylesheet" href="./voice.css?v=3">
+  <script type="module" src="./compare.js"></script>
+</head>
+<body>
+  <header><a href="../">← Time Receipt</a><span>Voice test</span></header>
+  <main>
+    <h1>Compare speech models</h1>
+    <p class="intro">Record once and compare how Whisper and Parakeet hear the same plan.</p>
+    <section aria-labelledby="models-heading">
+      <h2 id="models-heading">Models on this device</h2>
+      <p>Download either English model over Wi-Fi. Select both for a side-by-side comparison. Audio and transcripts stay on this device and are cleared when you leave.</p>
+      <div class="model-list">
+        <div class="model-choice">
+          <label><input id="use-whisper" type="checkbox" disabled> Whisper Tiny</label>
+          <button id="download-whisper" type="button" disabled>Download Whisper</button>
+          <span class="installed" id="installed-whisper" hidden>Downloaded</span>
+        </div>
+        <div class="model-choice">
+          <label><input id="use-parakeet" type="checkbox" disabled> NVIDIA Parakeet 110M</label>
+          <button id="download-parakeet" type="button" disabled>Download Parakeet</button>
+          <span class="installed" id="installed-parakeet" hidden>Downloaded</span>
+        </div>
+      </div>
+      <progress id="progress" value="0" max="1" aria-label="Download progress" hidden></progress>
+      <div class="actions"><button id="record" type="button" data-primary disabled>Record</button></div>
+      <p id="status" role="status">Checking this browser…</p>
+      <p id="timer" aria-hidden="true" hidden></p>
+    </section>
+    <details>
+      <summary>What to say</summary>
+      <p>“Write the report at nine for an hour. Call Mira at two for twenty minutes. Pick up groceries.” Pause between tasks, then tap <strong>Stop recording</strong>.</p>
+    </details>
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Test result</h2>
+      <p id="timing"></p>
+      <p>Listen to the exact clip used for both transcripts.</p>
+      <audio id="playback" controls preload="metadata" aria-label="Play back the recorded audio"></audio>
+      <div class="transcripts">
+        <article id="result-whisper" hidden>
+          <h3>Whisper Tiny</h3><p id="text-whisper"></p><p class="model-time" id="timing-whisper"></p>
+        </article>
+        <article id="result-parakeet" hidden>
+          <h3>NVIDIA Parakeet 110M</h3><p id="text-parakeet"></p><p class="model-time" id="timing-parakeet"></p>
+        </article>
+      </div>
+      <button id="clear" type="button">Clear recording and transcripts</button>
+    </section>
+    <details>
+      <summary>Offline and model credits</summary>
+      <p>After setup, switch on airplane mode, turn off Wi-Fi, and reload this page. The models only need to download again if Chrome clears the site data.</p>
+      <p>Parakeet: <a href="https://huggingface.co/nvidia/parakeet-tdt_ctc-110m">NVIDIA NeMo and Suno’s English Parakeet 110M</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://huggingface.co/punitd/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8">INT8 ONNX export</a> for <a href="https://github.com/k2-fsa/sherpa-onnx">Sherpa-ONNX</a>.</p>
+    </details>
+  </main>
+</body>
+</html>

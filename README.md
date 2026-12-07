@@ -10,4 +10,4 @@ Plan your day on a receipt. Tap a task to cross it off, or print the slip.
 
 **Prototype status:** Record uses a sample transcript, not your microphone. Changes reset when you reload.
 
-[Try the separate private voice test](https://swatibio.github.io/time-receipt/voice-test/). It downloads the English speech model with your approval and shows a transcript without saving it to a receipt.
+[Compare Whisper and Parakeet](https://swatibio.github.io/time-receipt/voice-test/compare.html) in a separate on-device test. The page downloads models only with your approval and shows transcripts without saving them to a receipt.

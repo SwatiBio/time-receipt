@@ -31,3 +31,11 @@ button[data-recording]:not(:disabled) { background: var(--live); border-color: v
 #playback { display: block; width: 100%; margin: 8px 0; }
 #clear { margin-top: 6px; }
 progress { width: 100%; height: 12px; accent-color: var(--ink); }
+.model-list { display: grid; gap: 0; margin: 11px 0; }
+.model-choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.model-choice label { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font: 600 13px/1.4 var(--mono); }
+.model-choice input { accent-color: var(--ink); width: 17px; height: 17px; }
+.installed, .model-time { color: var(--muted); font: 12px/1.4 var(--mono); }
+.transcripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px),1fr)); gap: 8px 13px; margin-top: 12px; }
+.transcripts article { min-width: 0; padding: 9px 0 3px; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+#result .transcripts h3 { margin-top: 0; }
